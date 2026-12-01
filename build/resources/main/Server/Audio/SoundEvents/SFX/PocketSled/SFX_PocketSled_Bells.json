@@ -1,0 +1,14 @@
+{
+  "AudioCategory": "AudioCat_SFX",
+  "Layers": [
+    {
+      "Files": [
+        "Sounds/PocketSled/SFX_PocketSled_Bells.ogg"
+      ]
+    }
+  ],
+  "Volume": -10,
+  "MaxDistance": 10,
+  "StartAttenuationDistance": 2,
+  "MaxInstance": 2
+}

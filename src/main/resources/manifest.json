@@ -1,0 +1,13 @@
+{
+  "Group": "com.linceros",
+  "Name": "LincerosPocketSled",
+  "Version": "1.0.0",
+  "Description": "Festive Thankmas Pocket Sled gadget: glide across the lobby on a snowy trail with silky drifts, jingle-bell boosts, slipstream speed bonuses, and voluntary multiplayer sled trains!",
+  "Authors": [{ "Name": "Linceros" }],
+  "ServerVersion": ">=0.7.0 <0.8.0 || >=0.8.0-pre.3 <0.9.0",
+  "Dependencies": {},
+  "OptionalDependencies": {},
+  "DisabledByDefault": false,
+  "IncludesAssetPack": true,
+  "Main": "com.linceros.pocketsled.PocketSledPlugin"
+}

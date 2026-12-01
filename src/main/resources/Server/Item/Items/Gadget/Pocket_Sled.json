@@ -1,0 +1,59 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Pocket_Sled.name",
+    "Description": "server.items.Pocket_Sled.description"
+  },
+  "Icon": "Icons/Items/Pocket_Sled.png",
+  "Categories": [
+    "Blocks.Miscellaneous"
+  ],
+  "BlockType": {
+    "DrawType": "Model",
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "CustomModel": "Blocks/PocketSled/Christmas_Sleigh.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/PocketSled/Christmas_Sleigh.png",
+        "Weight": 1
+      }
+    ],
+    "TextureComputedColor": "#c81e1e"
+  },
+  "PlayerAnimationsId": "Block",
+  "Interactions": {
+    "Primary": "Root_Pocket_Sled_Boost",
+    "Secondary": "Root_Pocket_Sled_Toggle"
+  },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ResourceTypeId": "Wood_Trunk",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Ingredient_Bar_Copper",
+        "Quantity": 2
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Tools"
+        ]
+      }
+    ]
+  },
+  "Tags": {
+    "Type": [
+      "Gadget"
+    ]
+  },
+  "Quality": "Rare",
+  "MaxStack": 1,
+  "ItemLevel": 10
+}

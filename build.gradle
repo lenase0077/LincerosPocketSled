@@ -1,0 +1,37 @@
+import java.util.jar.JarFile
+
+plugins { id 'java' }
+
+group = 'com.linceros'
+version = '1.0.0'
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+def defaultServer = System.getenv('APPDATA') + '/Hytale/install/pre-release/package/game/latest/Server/HytaleServer.jar'
+def serverPath = providers.environmentVariable('HYTALE_SERVER_JAR').orElse(defaultServer)
+dependencies { compileOnly files(serverPath) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.register('verifyServerVersion') {
+    doLast {
+        def f = file(serverPath.get())
+        if (!f.exists()) throw new GradleException("Hytale server JAR not found: ${f}")
+        def jar = new JarFile(f)
+        try {
+            def v = jar.manifest?.mainAttributes?.getValue('Implementation-Version')
+            if (v == null || (!v.startsWith('0.7.') && !v.startsWith('0.8.'))) {
+                throw new GradleException("Expected Hytale 0.7.x or 0.8.x; found ${v}")
+            }
+        } finally { jar.close() }
+    }
+}
+tasks.named('compileJava') { dependsOn 'verifyServerVersion' }
+
+tasks.register('sledMathTest', JavaExec) {
+    dependsOn testClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.linceros.pocketsled.SledMathTest'
+}
+tasks.named('test') { enabled = false }
+tasks.named('check') { dependsOn 'sledMathTest' }
